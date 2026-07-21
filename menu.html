@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu | Pit Food</title>
+
+    <meta name="description"
+        content="Explore delicious burgers, pizza, fries, drinks and more at Pit Food.">
+
+    <meta name="keywords"
+        content="Fast Food, Burger, Pizza, Fries, Drinks, Pit Food">
+
+    <link rel="icon"
+        href="assets/images/favicon.png">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+        href="style.css">
+
+    <link rel="stylesheet"
+        href="menu.css">
+<link 
+rel="stylesheet" 
+href="https://unpkg.com/leaflet/dist/leaflet.css"
+/>
+</head>
+
+<body>
+
+<!--==========================
+        LOADER
+===========================-->
+
+<div class="loader">
+
+    <div class="loader-content">
+
+        <h1>
+
+            Pit <span>Food</span>
+
+        </h1>
+
+        <div class="loader-line"></div>
+
+    </div>
+
+</div>
+
+<!--==========================
+        HEADER
+===========================-->
+
+<header class="header">
+
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+
+            Pit <span>Food</span>
+
+        </a>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="menu.html" class="active">
+
+                        Menu
+
+                    </a>
+
+                </li>
+
+              
+
+                <li>
+
+                    <a href="contact.html">
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- Cart -->
+
+        <!-- Cart -->
+
+<button class="cart-btn" id="cartBtn">
+
+    <i class="fa-solid fa-cart-shopping"></i>
+
+    <span id="cartCount">
+        0
+    </span>
+
+</button>
+
+        <button class="menu-toggle">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+<!--==========================
+        SHOPPING CART
+===========================-->
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="shopping-cart" id="shoppingCart">
+
+    <div class="cart-header">
+
+        <h2>
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Shopping Cart
+
+        </h2>
+
+        <button id="closeCart">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div
+        class="cart-items"
+        id="cartItems">
+
+        <div class="empty-cart">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <h3>
+
+                Your cart is empty
+
+            </h3>
+
+            <p>
+
+                Add your favorite meals to start your order.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="cart-row">
+
+            <span>
+
+                Subtotal
+
+            </span>
+
+            <strong id="subtotal">
+
+                $0.00
+
+            </strong>
+
+        </div>
+
+        <div class="cart-row">
+
+            <span>
+
+                Tax (10%)
+
+            </span>
+
+            <strong id="tax">
+
+                $0.00
+
+            </strong>
+
+        </div>
+
+        <div class="cart-row">
+
+            <span>
+
+                Delivery
+
+            </span>
+
+            <strong>
+
+                $3.00
+
+            </strong>
+
+        </div>
+
+        <hr>
+
+        <div class="cart-total">
+
+            <span>
+
+                Total
+
+            </span>
+
+            <strong id="total">
+
+                $3.00
+
+            </strong>
+
+        </div>
+
+        <button class="confirm-order">
+
+            Confirm Order
+
+        </button>
+
+    </div>
+
+</aside>
+	<!--==========================
+        ORDER MODAL
+===========================-->
+
+<div class="order-overlay" id="orderOverlay"></div>
+
+<div class="order-modal" id="orderModal">
+
+    <button class="close-order" id="closeOrder">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+
+    <h2>
+        Complete Your Order
+    </h2>
+
+
+    <form id="orderForm">
+
+
+        <input 
+        type="text"
+        id="firstName"
+        placeholder="First Name"
+        required>
+
+
+        <input 
+        type="text"
+        id="lastName"
+        placeholder="Last Name"
+        required>
+
+
+        <input 
+        type="tel"
+        id="phone"
+        placeholder="Phone Number"
+        required>
+
+
+        <h3>
+            Delivery Location
+        </h3>
+
+
+        <div class="location-buttons">
+
+            <button type="button" id="autoLocation">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                Detect Automatically
+            </button>
+
+
+            <button type="button" id="manualLocation">
+                <i class="fa-solid fa-map"></i>
+                Choose on Map
+            </button>
+
+
+        </div>
+
+
+        <div id="map">
+
+        </div>
+
+
+        <button class="submit-order">
+
+            Confirm Order
+
+        </button>
+
+
+    </form>
+
+
+</div>
+<!--==========================
+        SUCCESS MESSAGE
+===========================-->
+
+<div class="success-overlay" id="successOverlay"></div>
+
+
+<div class="success-modal" id="successModal">
+
+
+    <div class="success-icon">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+    </div>
+
+
+    <h2>
+        Order Confirmed!
+    </h2>
+
+
+    <p>
+        Your order has been received.
+        <br>
+        Your food will arrive soon.
+    </p>
+
+
+    <button id="closeSuccess">
+
+        Done
+
+    </button>
+
+
+</div>
+<!--==========================
+        HERO
+===========================-->
+
+<section class="menu-hero">
+
+    <div class="container hero-wrapper">
+
+        <div class="menu-content">
+
+            <span class="breadcrumb">
+
+                <a href="index.html">
+
+                    Home
+
+                </a>
+
+                /
+
+                Menu
+
+            </span>
+
+            <h1>
+
+                Explore Our Delicious Menu
+
+            </h1>
+
+            <p>
+
+                Fresh ingredients, handcrafted recipes
+                and unforgettable flavors prepared
+                every day by Pit Food.
+
+            </p>
+
+            <a href="#products"
+               class="btn primary-btn">
+
+                Explore Menu
+
+            </a>
+
+        </div>
+
+        <div class="menu-image">
+
+            <img
+                src="hero-food.png"
+                alt="Menu Hero">
+
+        </div>
+
+    </div>
+
+</section>
+	<!--=====================================
+            SEARCH & FILTERS
+======================================-->
+
+<section class="menu-tools">
+
+    <div class="container">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for your favorite meal...">
+
+        </div>
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active"
+                    data-filter="all">
+
+                All
+
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="burger">
+
+                Burgers
+
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="pizza">
+
+                Pizza
+
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="fries">
+
+                Fries
+
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="drinks">
+
+                Drinks
+
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="chicken">
+
+                Chicken
+
+            </button>
+
+            <button class="filter-btn"
+                    data-filter="wrap">
+
+                Wraps
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--=====================================
+            FEATURED MEAL
+======================================-->
+
+<section class="featured-meal">
+
+    <div class="container">
+
+        <article class="featured-card">
+
+            <div class="featured-image">
+
+                <img
+                    src="—Pngtree—double cheese burger_14644513.png"
+                    alt="Double Cheese Burger">
+
+            </div>
+
+            <div class="featured-content">
+
+                <span class="featured-tag">
+
+                    🔥 BEST SELLER
+
+                </span>
+
+                <h2>
+
+                    Double Cheese Burger
+
+                </h2>
+
+                <p>
+
+                    Juicy grilled beef, double cheddar cheese,
+                    crispy lettuce, tomatoes, pickles and our
+                    signature Pit Food sauce served in a toasted
+                    brioche bun.
+
+                </p>
+
+                <div class="featured-info">
+
+                    <div>
+
+                        <h3>
+
+                            $14.99
+
+                        </h3>
+
+                        <span>
+
+                            ★★★★★
+
+                        </span>
+
+                    </div>
+
+                    <button class="order-btn featured-order-btn" onclick="addToCart('Double Cheese Burger',14.99)">
+
+                        <i class="fa-solid fa-cart-plus"></i>
+
+                        Order Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!--=====================================
+            PRODUCTS
+======================================-->
+
+<section
+class="menu-products"
+id="products">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>
+
+                Fresh Meals
+
+            </span>
+
+            <h2>
+
+                Explore Our Menu
+
+            </h2>
+
+            <p>
+
+                Every meal is prepared using fresh ingredients
+                to give you the best taste every single time.
+
+            </p>
+
+        </div>
+
+        <div class="products-grid">
+			<!--=====================================
+                BURGERS
+======================================-->
+
+<!-- Classic Burger -->
+
+<article class="product-card" data-category="burger">
+
+    <span class="product-badge">
+        🔥 Best Seller
+    </span>
+
+    <div class="product-image">
+
+        <img src="—Pngtree—classic burger_13354260.png"
+             alt="Classic Burger">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            Classic Burger
+        </h3>
+
+        <p>
+            Juicy grilled beef with cheddar cheese,
+            fresh lettuce, tomatoes and our signature
+            Pit Food sauce.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$12.99</span>
+
+            <button class="order-btn" onclick="addToCart('Classic Burger',12.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+<!-- Double Cheese Burger -->
+
+<article class="product-card" data-category="burger">
+
+    <span class="product-badge new">
+        🆕 New
+    </span>
+
+    <div class="product-image">
+
+        <img src="—Pngtree—double cheese burger_14644513.png"
+             alt="Double Cheese Burger">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            Double Cheese Burger
+        </h3>
+
+        <p>
+            Double grilled beef patties layered with
+            melted cheddar cheese and crispy bacon.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$15.99</span>
+
+            <button class="order-btn" onclick="addToCart('Double Cheese Burger',15.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+<!-- BBQ Burger -->
+
+<article class="product-card" data-category="burger">
+
+    <span class="product-badge">
+        ⭐ Popular
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="gourmet-bacon-cheeseburger-with-melted-cheese-sauce.png"
+             alt="BBQ Burger">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            BBQ Burger
+        </h3>
+
+        <p>
+            Tender grilled beef with smoky BBQ sauce,
+            caramelized onions and melted cheese.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$13.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('BBQ Burger',13.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+<!-- Crispy Chicken Burger -->
+
+<article class="product-card" data-category="burger">
+
+    <span class="product-badge spicy">
+        🌶 Spicy
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="pngtree-delicious-crispy-chicken-burger-png-image_17630792-removebg-preview.png"
+             alt="Crispy Chicken Burger">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            Crispy Chicken Burger
+        </h3>
+
+        <p>
+            Crispy fried chicken breast with lettuce,
+            cheddar cheese and spicy mayo sauce.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$11.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Crispy Chicken Burger',11.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+			<!--=====================================
+                PIZZAS
+======================================-->
+
+<!-- Pepperoni Pizza -->
+
+<article class="product-card" data-category="pizza">
+
+    <span class="product-badge">
+        🔥 Best Seller
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="a-cheesy-delicious-pizza-with-tasty-pepperoni-on-a-transparent-background-png-removebg-preview.png"
+             alt="Pepperoni Pizza">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            Pepperoni Pizza
+        </h3>
+
+        <p>
+            Fresh tomato sauce, mozzarella cheese
+            and premium pepperoni on a crispy crust.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$16.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Pepperoni Pizza',16.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Margherita Pizza -->
+
+<article class="product-card" data-category="pizza">
+
+    <span class="product-badge new">
+        🆕 New
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images-removebg-preview.png"
+             alt="Margherita Pizza">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            Margherita Pizza
+        </h3>
+
+        <p>
+            Classic Italian pizza with tomato sauce,
+            mozzarella and fresh basil leaves.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$14.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Margherita Pizza',14.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- BBQ Chicken Pizza -->
+
+<article class="product-card" data-category="pizza">
+
+    <span class="product-badge">
+        ⭐ Popular
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images__1_-removebg-preview.png"
+             alt="BBQ Chicken Pizza">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            BBQ Chicken Pizza
+        </h3>
+
+        <p>
+            Grilled chicken, BBQ sauce,
+            mozzarella cheese and red onions.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$17.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('BBQ Chicken Pizza',17.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Veggie Pizza -->
+
+<article class="product-card" data-category="pizza">
+
+    <span class="product-badge">
+        🥗 Healthy
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images__2_-removebg-preview.png"
+             alt="Veggie Pizza">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>
+            Veggie Pizza
+        </h3>
+
+        <p>
+            Loaded with mushrooms, olives,
+            peppers, onions and mozzarella cheese.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$15.49</span>
+
+            <button class="order-btn"
+onclick="addToCart('Veggie Pizza',15.49)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+			<!--=====================================
+                FRIES
+======================================-->
+
+<!-- Classic Fries -->
+
+<article class="product-card" data-category="fries">
+
+    <span class="product-badge">
+        🔥 Best Seller
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images__3_-removebg-preview.png"
+             alt="Classic Fries">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Classic Fries</h3>
+
+        <p>
+            Crispy golden French fries lightly salted
+            and served fresh every day.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$4.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Classic Fries',4.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Cheese Fries -->
+
+<article class="product-card" data-category="fries">
+
+    <span class="product-badge new">
+        🧀 Cheesy
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images__4_-removebg-preview.png"
+             alt="Cheese Fries">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Cheese Fries</h3>
+
+        <p>
+            Crispy fries covered with creamy melted
+            cheddar cheese.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$6.49</span>
+
+            <button class="order-btn"
+onclick="addToCart('Cheese Fries',6.49)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Loaded Fries -->
+
+<article class="product-card" data-category="fries">
+
+    <span class="product-badge">
+        ⭐ Popular
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images__5_-removebg-preview.png"
+             alt="Loaded Fries">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Loaded Fries</h3>
+
+        <p>
+            Fries topped with cheese, crispy bacon
+            and our signature Pit Food sauce.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$7.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Loaded Fries',7.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Spicy Fries -->
+
+<article class="product-card" data-category="fries">
+
+    <span class="product-badge spicy">
+        🌶 Spicy
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="images__6_-removebg-preview.png"
+             alt="Spicy Fries">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Spicy Fries</h3>
+
+        <p>
+            Crispy fries seasoned with our special
+            spicy blend.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$5.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Spicy Fries',5.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!--=====================================
+                DRINKS
+======================================-->
+
+<!-- Cola -->
+
+<article class="product-card" data-category="drinks">
+
+    
+
+    <div class="product-image">
+
+        <img src="refreshing-glass-of-cola-with-ice-cubes-splashing-out-perfect-for-representing-a-cool-beverage-or-drink-advertisement-png-removebg-preview.png"
+             alt="Cola">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Cola</h3>
+
+        <p>
+            Refreshing chilled cola served ice cold.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$2.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Cola',2.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Orange Juice -->
+
+<article class="product-card" data-category="drinks">
+
+    
+
+    <div class="product-image">
+
+        <img src="a-glass-of-orange-juice-with-dripping-splashes-png__1_-removebg-preview (1).png"
+             alt="Orange Juice">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Orange Juice</h3>
+
+        <p>
+            Freshly squeezed orange juice full of
+            natural flavor.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$3.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Orange Juice',3.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Milkshake -->
+
+<article class="product-card" data-category="drinks">
+
+    
+
+    <div class="product-image">
+
+        <img src="pngtree-chocolate-milkshake-png-image_13494230-removebg-preview.png"
+             alt="Chocolate Milkshake">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Chocolate Milkshake</h3>
+
+        <p>
+            Rich creamy chocolate milkshake topped
+            with whipped cream.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$5.49</span>
+
+            <button class="order-btn"
+onclick="addToCart('Chocolate Milkshake',5.49)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!-- Mineral Water -->
+
+<article class="product-card" data-category="drinks">
+
+    
+
+    <div class="product-image">
+
+        <img src="pngtree-water-bottle-png-image_15868794-removebg-preview.png"
+             alt="Mineral Water">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Mineral Water</h3>
+
+        <p>
+            Pure bottled mineral water served chilled.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$1.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Mineral Water',1.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+			<!--=====================================
+                CHICKEN
+======================================-->
+
+<article class="product-card" data-category="chicken">
+
+    <span class="product-badge">
+        🔥 Best Seller
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="home-texas-chicken-fried-chicken-oman-26-removebg-preview.png"
+             alt="Fried Chicken">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Fried Chicken</h3>
+
+        <p>
+            Crispy golden fried chicken with our
+            signature seasoning.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$10.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Fried Chicken',10.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<article class="product-card" data-category="chicken">
+
+    
+
+    <div class="product-image">
+
+        <img src="pngtree-grilled-whole-chicken-png-image_20397109-removebg-preview.png"
+             alt="Grilled Chicken">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Grilled Chicken</h3>
+
+        <p>
+            Tender grilled chicken served with herbs
+            and fresh vegetables.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$11.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Grilled Chicken',11.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<!--=====================================
+                WRAPS
+======================================-->
+
+<article class="product-card" data-category="wrap">
+
+    <span class="product-badge new">
+        🌯 Fresh
+    </span>
+
+    
+
+    <div class="product-image">
+
+        <img src="e10ac333-5071-4614-878f-dadd6cf22dd7-removebg-preview.png"
+             alt="Chicken Wrap">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Chicken Wrap</h3>
+
+        <p>
+            Grilled chicken wrapped with lettuce,
+            tomatoes and garlic sauce.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$8.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Chicken Wrap',8.99)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+<article class="product-card" data-category="wrap">
+
+    
+
+    <div class="product-image">
+
+        <img src="14ac3f7f-347e-42b7-8455-535cf88e9c23-removebg-preview.png"
+             alt="Beef Wrap">
+
+    </div>
+
+    <div class="product-info">
+
+        <div class="rating">
+            ★★★★★
+        </div>
+
+        <h3>Beef Wrap</h3>
+
+        <p>
+            Grilled beef strips with vegetables and
+            creamy cheese sauce.
+        </p>
+
+        <div class="product-bottom">
+
+            <span>$9.99</span>
+
+            <button class="order-btn"
+onclick="addToCart('Beef Wrap',9.990)">
+                <i class="fa-solid fa-cart-plus"></i>
+                Order Now
+            </button>
+
+        </div>
+
+    </div>
+
+</article>
+
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+
+<!--=====================================
+            FOOTER
+======================================-->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <p>
+
+            © 2026 Pit Food. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+<!--=====================================
+            JAVASCRIPT
+======================================-->
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="menu.js"></script>
+
+</body>
+</html>
